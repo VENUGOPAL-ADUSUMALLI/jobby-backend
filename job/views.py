@@ -2,7 +2,7 @@ from rest_framework.decorators import api_view
 
 from job.models import Job
 from jobbyBackend.utils.response import CustomResponse, ErrorResponse
-from django.db.models import F
+from django.db.models import F, Q
 
 
 # Create your views here.
@@ -46,7 +46,11 @@ def api_get_all_jobs(request):
             all_jobs = all_jobs.filter(package_per_annum__gte=minimum_package)
 
         if search:
-            all_jobs = all_jobs.filter(title__icontains=search)
+            all_jobs = all_jobs.filter( 
+                Q(title__icontains=search) | 
+                Q(description__icontains=search) | 
+                Q(company__name__icontains=search) 
+            )
 
 
 
@@ -68,3 +72,38 @@ def api_get_all_jobs(request):
         
     except Exception as e: 
         return ErrorResponse(message="Something wrong. While getting jobs", errors=[str(e)], status_code=500 )
+
+
+@api_view(['GET'])
+def api_get_job_detail(request, job_id):
+    try:
+        job_id: int = int(job_id)
+    except Exception as e:
+        print(e)
+        return ErrorResponse("Invalid job id", 400)
+
+    try: 
+        job_detail = Job.objects.annotate(
+            company_name=F('company__name'), 
+            company_logo_url=F("company__logo_url"),
+            company_website_url=F("company__website_url")
+        ).filter(id=job_id).select_related('company').prefetch_related('skills','similar_jobs')
+
+        print("job_detail", job_detail)
+        
+        skills = job_detail[0].skills.all().values('name', 'image_url')
+
+        similar_jobs = job_detail[0].similar_jobs.annotate(
+            company_name=F('company__name'), 
+            company_logo_url=F("company__logo_url")
+        ).all().values(
+            'id',"title","description","location","package_per_annum","rating","employment_type","company_name",'company_logo_url'
+        )
+
+        job_detail_dict = job_detail.values()[0]
+
+        return CustomResponse({**job_detail_dict, "skills":skills, "similar_jobs":similar_jobs})
+
+    except Exception as e: 
+        print(e)
+        return ErrorResponse("Oops")

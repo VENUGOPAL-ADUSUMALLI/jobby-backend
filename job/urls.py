@@ -20,4 +20,5 @@ from . import views
 
 urlpatterns = [
     path("", views.api_get_all_jobs, name="api_get_all_jobs"),
+    path("<str:job_id>/", views.api_get_job_detail, name="api_get_job_detail")
 ]
