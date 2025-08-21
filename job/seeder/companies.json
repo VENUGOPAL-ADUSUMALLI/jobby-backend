@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Google",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg",
+    "website_url": "https://www.google.com",
+    "life_at_description": "At Google, innovation and collaboration are at the heart of everything we do.",
+    "life_at_image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8J3tTh-P3FJ9sh0zR8mY7gTchvgq6S7l-gw&s"
+  },
+  {
+    "name": "Amazon",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg",
+    "website_url": "https://www.amazon.com",
+    "life_at_description": "At Amazon, we work at the intersection of customer obsession and cutting-edge innovation.",
+    "life_at_image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSo5QshXXV7gV2vPZ5mAY_RkoUpShSTxZdZfg&s"
+  },
+  {
+    "name": "Spotify",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg",
+    "website_url": "https://www.spotify.com",
+    "life_at_description": "Spotify is where music meets technology, and collaboration drives innovation.",
+    "life_at_image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgYShv2W_x4oKnE7RnnUG1OZ8M0ClU8cYYiw&s"
+  },
+  {
+    "name": "Adobe",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Adobe_Systems_logo_and_wordmark.svg",
+    "website_url": "https://www.adobe.com",
+    "life_at_description": "Adobe empowers creativity and brings digital experiences to life.",
+    "life_at_image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnWcC7gRn0uA-HF84WeZnZDAU_AmD6bZtb-Q&s"
+  }
+]

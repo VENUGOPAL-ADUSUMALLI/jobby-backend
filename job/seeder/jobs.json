@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Frontend Developer",
+    "description": "We are seeking a creative frontend engineer to help design and build next-gen web experiences. You will work on performance optimization, accessibility, and building reusable UI components for millions of users worldwide.",
+    "location": "Bangalore, India",
+    "package_per_annum": 180,
+    "rating": 5,
+    "employment_type": "FULLTIME",
+    "company": "Google",
+    "skills": ["ReactJS", "TypeScript"]
+  },
+  {
+    "title": "Data Scientist",
+    "description": "Join our AI team to design, train, and deploy scalable ML models. Work on recommendation systems, NLP pipelines, and big data analytics to improve decision-making across the company.",
+    "location": "London, UK",
+    "package_per_annum": 250,
+    "rating": 4,
+    "employment_type": "FREELANCE",
+    "company": "Amazon",
+    "skills": ["Python", "TensorFlow"]
+  },
+  {
+    "title": "DevOps Engineer",
+    "description": "We are looking for a DevOps engineer to automate infrastructure, manage CI/CD pipelines, and monitor production systems with a focus on scalability and reliability.",
+    "location": "Toronto, Canada",
+    "package_per_annum": 150,
+    "rating": 3,
+    "employment_type": "PARTTIME",
+    "company": "Spotify",
+    "skills": ["Docker", "Kubernetes"]
+  },
+  {
+    "title": "UI/UX Designer",
+    "description": "Looking for a creative UI/UX designer to design mobile-first experiences, conduct user research, and turn insights into engaging digital products.",
+    "location": "Berlin, Germany",
+    "package_per_annum": 120,
+    "rating": 4,
+    "employment_type": "INTERNSHIP",
+    "company": "Adobe",
+    "skills": ["Figma", "Adobe XD"]
+  }
+]

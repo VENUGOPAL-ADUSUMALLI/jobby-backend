@@ -1,0 +1,10 @@
+[
+  { "name": "ReactJS", "image_url": "https://raw.githubusercontent.com/github/explore/main/topics/react/react.png" },
+  { "name": "TypeScript", "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Typescript_logo_2020.svg" },
+  { "name": "Python", "image_url": "https://www.python.org/static/community_logos/python-logo.png" },
+  { "name": "TensorFlow", "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Tensorflow_logo.svg" },
+  { "name": "Docker", "image_url": "https://www.docker.com/wp-content/uploads/2022/03/vertical-logo-monochromatic.png" },
+  { "name": "Kubernetes", "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Kubernetes_logo_without_workmark.svg" },
+  { "name": "Figma", "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Figma-logo.svg" },
+  { "name": "Adobe XD", "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Adobe_XD_CC_icon.svg" }
+]
