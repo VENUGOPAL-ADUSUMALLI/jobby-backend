@@ -19,6 +19,7 @@ class Skill(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)  # Set once when object is created
     updated_at = models.DateTimeField(auto_now=True)
 
+
 class Job(models.Model):
     EMPLOYMENT_TYPES = [
         ("FULLTIME", "Full Time"),
