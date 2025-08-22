@@ -63,6 +63,12 @@ def api_get_all_jobs(request):
         all_jobs_list = list(all_jobs_values[offset : offset + limit ])
         print("Result:", all_jobs_list)
         
+        for job in all_jobs_list:
+            desc = job.get('description', '')
+            if len(desc) > 400:
+                job['description'] = desc[:400] + "..."
+            else:
+                job['description'] = desc
 
         if len(all_jobs_list) > 0:
             return CustomResponse(data={"jobs" : all_jobs_list, "total":total_jobs})
@@ -100,10 +106,18 @@ def api_get_job_detail(request, job_id):
             'id',"title","description","location","package_per_annum","rating","employment_type","company_name",'company_logo_url'
         )
 
-        job_detail_dict = job_detail.values()[0]
+        life_at_company = {
+            "description":job_detail[0].company.life_at_description,
+            "image_url":job_detail[0].company.life_at_image_url
+        }
+       
+        print(life_at_company)
 
-        return CustomResponse({**job_detail_dict, "skills":skills, "similar_jobs":similar_jobs})
+        job_detail_dict = job_detail.values()[0]
+        
+        return CustomResponse({"job_details":{**job_detail_dict, "skills":skills, "life_at_company":life_at_company}, "similar_jobs":similar_jobs})
 
     except Exception as e: 
         print(e)
         return ErrorResponse("Oops")
+    
