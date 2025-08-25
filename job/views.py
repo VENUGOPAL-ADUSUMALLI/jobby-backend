@@ -1,6 +1,8 @@
 from rest_framework.decorators import api_view
 
 from job.models import Job
+from .exceptions import JobNotFoundException
+from .utils import get_job_details_with_related_by_id, get_paginated_filter_jobs
 from jobbyBackend.utils.response import CustomResponse, ErrorResponse
 from django.db.models import F, Q
 
@@ -32,36 +34,7 @@ def api_get_all_jobs(request):
 
 
     try:
-        
-        # Start with all jobs
-        all_jobs = Job.objects.all()
-
-        print('Employment List Length',len(employment_list))
-
-        # Apply filters conditionally
-        if len(employment_list) > 0:
-            all_jobs = all_jobs.filter(employment_type__in=employment_list)
-
-        if minimum_package > 0:
-            all_jobs = all_jobs.filter(package_per_annum__gte=minimum_package)
-
-        if search:
-            all_jobs = all_jobs.filter( 
-                Q(title__icontains=search) | 
-                Q(description__icontains=search) | 
-                Q(company__name__icontains=search) 
-            )
-
-
-
-        print("SQL Query:", all_jobs.query)
-
-        all_jobs_values = all_jobs.annotate(company_name=F('company__name'), company_logo_url=F("company__logo_url")).values('id',"title","description","location","package_per_annum","rating","employment_type","company_name",'company_logo_url')
-
-        total_jobs = all_jobs_values.count()
-
-        all_jobs_list = list(all_jobs_values[offset : offset + limit ])
-        print("Result:", all_jobs_list)
+        all_jobs_list, total_jobs= get_paginated_filter_jobs(employment_list=employment_list, minimum_package=minimum_package, search=search, limit=limit, offset=offset)
         
         for job in all_jobs_list:
             desc = job.get('description', '')
@@ -82,42 +55,22 @@ def api_get_all_jobs(request):
 
 @api_view(['GET'])
 def api_get_job_detail(request, job_id):
+
     try:
         job_id: int = int(job_id)
-    except Exception as e:
-        print(e)
+
+    except ValueError:
         return ErrorResponse("Invalid job id", 400)
 
     try: 
-        job_detail = Job.objects.annotate(
-            company_name=F('company__name'), 
-            company_logo_url=F("company__logo_url"),
-            company_website_url=F("company__website_url")
-        ).filter(id=job_id).select_related('company').prefetch_related('skills','similar_jobs')
+        # GET job details from db with with skills and life_at_company along with similar jobs
+        details = get_job_details_with_related_by_id(job_id)
+        return CustomResponse(details)
 
-        print("job_detail", job_detail)
-        
-        skills = job_detail[0].skills.all().values('name', 'image_url')
-
-        similar_jobs = job_detail[0].similar_jobs.annotate(
-            company_name=F('company__name'), 
-            company_logo_url=F("company__logo_url")
-        ).all().values(
-            'id',"title","description","location","package_per_annum","rating","employment_type","company_name",'company_logo_url'
-        )
-
-        life_at_company = {
-            "description":job_detail[0].company.life_at_description,
-            "image_url":job_detail[0].company.life_at_image_url
-        }
-       
-        print(life_at_company)
-
-        job_detail_dict = job_detail.values()[0]
-        
-        return CustomResponse({"job_details":{**job_detail_dict, "skills":skills, "life_at_company":life_at_company}, "similar_jobs":similar_jobs})
-
+    except JobNotFoundException:
+        return ErrorResponse("Job not found", 400)
+    
     except Exception as e: 
         print(e)
-        return ErrorResponse("Oops")
+        return ErrorResponse("Oops! Error while getting job details", 500)
     

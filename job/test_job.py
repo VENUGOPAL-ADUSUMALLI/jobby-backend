@@ -1,9 +1,10 @@
 import random
+from unittest.mock import Mock
 from django.test import TestCase
 
+from .exceptions import JobNotFoundException
 from .models import Company, Job, Skill
-
-from .utils import get_paginated_filter_jobs
+from .utils import get_job_details_with_related_by_id, get_paginated_filter_jobs
 
 import pytest
 
@@ -45,8 +46,6 @@ class TestJobs:
                 company = self.company
             )
             newJob.skills.add(*self.skills)
-
-    
 
     # Create your tests here.
     def test_ten_results_are_returned_when_no_query_is_given(self):
@@ -129,4 +128,32 @@ class TestJobs:
                 or search_input.lower() in item["company_name"].lower()
             )
     
-    
+    def test_job_not_found(self):
+        with pytest.raises(JobNotFoundException) as e:
+            get_job_details_with_related_by_id(98765432)
+
+        assert str(e.value) == "Job not found"
+
+
+    def test_job_details_found(self):
+        try:
+            job_id = 2
+            job_details_result = get_job_details_with_related_by_id(job_id)
+
+            assert job_details_result["job_details"]["id"] == job_id
+        except:
+            assert False
+
+    def test_job_fields_presence(self):
+        try:
+            job_id = 2
+            job_details_result = get_job_details_with_related_by_id(job_id)
+
+            assert "similar_jobs" in job_details_result
+            assert "skills" in job_details_result["job_details"]
+            assert len(job_details_result["job_details"]["skills"]) > 0
+            assert "life_at_company" in job_details_result["job_details"] 
+
+        except:
+            assert False
+

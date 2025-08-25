@@ -1,4 +1,6 @@
 from django.db.models import Q, F
+
+from .exceptions import JobNotFoundException
 from .models import Job 
 
 def get_paginated_filter_jobs(employment_list=[], minimum_package=0, search='', offset=0, limit=10):
@@ -33,3 +35,44 @@ def get_paginated_filter_jobs(employment_list=[], minimum_package=0, search='', 
 
     return all_jobs_list, total_jobs
         
+
+def get_job_details_with_related_by_id(job_id: int):
+    job_detail = Job.objects.annotate(
+            company_name=F('company__name'), 
+            company_logo_url=F("company__logo_url"),
+            company_website_url=F("company__website_url")
+        ).filter(id=job_id).select_related('company').prefetch_related('skills','similar_jobs')
+
+    print("job_detail", job_detail)
+
+    job_details_db_obj = job_detail.first()
+
+    if not job_details_db_obj:
+        raise JobNotFoundException("Job not found")
+
+    skills = job_details_db_obj.skills.all().values('name', 'image_url')
+
+    similar_jobs = job_details_db_obj.similar_jobs.annotate(
+        company_name=F('company__name'), 
+        company_logo_url=F("company__logo_url")
+    ).all().values(
+        'id',"title","description","location","package_per_annum","rating","employment_type","company_name",'company_logo_url'
+    )
+
+    life_at_company = {
+        "description":job_details_db_obj.company.life_at_description,
+        "image_url":job_details_db_obj.company.life_at_image_url
+    }
+    
+    print(life_at_company)
+
+    job_detail_dict = job_detail.values().first()
+        
+    return {
+        "job_details": {
+            **job_detail_dict,
+            "skills": list(skills),
+            "life_at_company": life_at_company
+        },
+        "similar_jobs": list(similar_jobs)
+    }
